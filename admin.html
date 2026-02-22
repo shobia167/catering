@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel - Lulu Catering</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>
+    <div class="logo">Lulu Catering</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="event-details.html">Event Details</a></li>
+            <li><a href="payment.html">Payment</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- LOGIN SECTION -->
+<section id="adminLogin" class="admin-login-full">
+    <div class="admin-login-box">
+        <h1>Admin Login</h1>
+
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+
+        <button class="btn" onclick="adminLogin()">Login</button>
+
+        <p id="loginError" class="login-error"></p>
+    </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="adminDashboard" style="display:none; padding:40px; max-width:900px; margin:auto;">
+
+    <h2>Booking Details</h2>
+    <div id="bookingData" style="background:#f3f4f6; padding:20px; border-radius:10px;"></div>
+
+    <br>
+
+    <button class="btn" onclick="confirmBookingAdmin()">Confirm</button>
+    <button class="btn" style="background:red;" onclick="rejectBookingAdmin()">Not Confirmed</button>
+
+    <hr style="margin:40px 0;">
+
+    <h2>Total Users Submitted: <span id="userCount">0</span></h2>
+
+    <h2>Catering Team Availability</h2>
+    <canvas id="availabilityChart"></canvas>
+
+</section>
+
+<footer class="footer-container">
+    <p>© 2026 Lulu Catering. All Rights Reserved.</p>
+    <a href="admin.html" class="admin-link">Admin</a>
+</footer>
+
+<script>
+/* ---------------- ADMIN LOGIN ---------------- */
+
+function adminLogin(){
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+
+    if(user === "xxx" && pass === "yyy"){
+        document.getElementById("adminLogin").style.display="none";
+        document.getElementById("adminDashboard").style.display="block";
+        loadAdminData();
+        loadChart();
+    } else {
+        document.getElementById("loginError").innerText="Invalid Credentials";
+    }
+}
+
+/* ---------------- LOAD ADMIN DATA ---------------- */
+
+function loadAdminData(){
+
+    const data = JSON.parse(localStorage.getItem("bookingDetails"));
+    const times = JSON.parse(localStorage.getItem("selectedTimes"));
+    const items = JSON.parse(localStorage.getItem("selectedItems"));
+    const payment = JSON.parse(localStorage.getItem("paymentDetails"));
+
+    let html = "";
+
+    if(data){
+
+        html += "<h3>Selected Time:</h3> " + (times ? times.join(", ") : "") + "<br><br>";
+
+        html += "<h3>Selected Dishes:</h3><ul>";
+        if(items){
+            for(let key in items){
+                if(items[key] > 0){
+                    html += "<li>"+ key +" (Qty: "+items[key]+")</li>";
+                }
+            }
+        }
+        html += "</ul><br>";
+
+        html += "<h3>Event Details:</h3>";
+        html += `
+            Name: ${data.name}<br>
+            Address: ${data.address}<br>
+            Phone: ${data.phone}<br>
+            Event Name: ${data.eventName}<br>
+            Event Place: ${data.eventPlace}<br>
+            Exact Address: ${data.exactAddress}<br>
+            Email: ${data.email}<br>
+            Additional: ${data.additional}<br>
+            Total: ₹${data.total}<br>
+        `;
+
+        /* PAYMENT DETAILS SECTION */
+        if(payment){
+            html += `
+                <br><h3>Payment Details:</h3>
+                Method: ${payment.method}<br>
+                Amount: ₹${payment.amount}<br>
+                Status: ${payment.status}<br>
+            `;
+            if(payment.advance){
+                html += `Advance Paid: ₹${payment.advance}<br>`;
+            }
+        }
+
+        document.getElementById("bookingData").innerHTML = html;
+        document.getElementById("userCount").innerText = 1;
+    }
+}
+
+/* ---------------- CONFIRM ---------------- */
+
+function confirmBookingAdmin(){
+    let data = JSON.parse(localStorage.getItem("bookingDetails"));
+    if(data){
+        data.status = "Approved";
+        localStorage.setItem("bookingDetails", JSON.stringify(data));
+        alert("Booking Confirmed");
+    }
+}
+
+/* ---------------- REJECT ---------------- */
+
+function rejectBookingAdmin(){
+    let data = JSON.parse(localStorage.getItem("bookingDetails"));
+    if(data){
+        data.status = "Rejected";
+        localStorage.setItem("bookingDetails", JSON.stringify(data));
+        alert("Booking Not Confirmed");
+    }
+}
+
+/* ---------------- CHART ---------------- */
+
+function loadChart(){
+    const ctx = document.getElementById('availabilityChart');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Team A', 'Team B', 'Team C'],
+            datasets: [{
+                label: 'Availability (1=Free, 0=Busy)',
+                data: [1, 0, 1],
+                backgroundColor: ['green', 'red', 'green']
+            }]
+        }
+    });
+}
+</script>
+
+</body>
+</html>

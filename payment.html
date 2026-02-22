@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payment - Lulu Catering</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">Lulu Catering</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="event-details.html">Event Details</a></li>
+            <li><a href="payment.html">Payment</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="payment-container">
+
+<h1>Complete Your Payment</h1>
+
+<!-- UPI OPTION -->
+<div class="payment-option">
+    <label>
+        <input type="radio" name="paymentMethod" value="UPI">
+        <strong>UPI</strong>
+    </label>
+
+    <div id="upiContent" class="payment-content">
+        <h3>Scan QR & Pay</h3>
+        <img src="images/dummy-qr.png" class="qr-image">
+        <input type="file" id="upiProof" accept="image/*">
+        <button class="btn" onclick="submitPayment('UPI')">Submit Payment</button>
+    </div>
+</div>
+
+<!-- CASH OPTION -->
+<div class="payment-option">
+    <label>
+        <input type="radio" name="paymentMethod" value="Cash">
+        <strong>Cash on Service</strong>
+    </label>
+
+    <div id="cashContent" class="payment-content">
+        <h3>Enter Advance Amount</h3>
+        <input type="number" id="advanceAmount" placeholder="Enter advance amount">
+        <input type="file" id="cashProof" accept="image/*">
+        <button class="btn" onclick="submitPayment('Cash')">Submit Payment</button>
+    </div>
+</div>
+
+<!-- RUPAY OPTION -->
+<div class="payment-option">
+    <label>
+        <input type="radio" name="paymentMethod" value="RuPay">
+        <strong>RuPay</strong>
+    </label>
+
+    <div id="rupayContent" class="payment-content">
+        <h3>Proceed with RuPay Payment</h3>
+        <button class="btn" onclick="submitPayment('RuPay')">Submit Payment</button>
+    </div>
+</div>
+
+<div id="paymentMessage" class="payment-message"></div>
+
+</section>
+
+<footer class="footer-container">
+    <p>© 2026 Lulu Catering. All Rights Reserved.</p>
+    <a href="admin.html" class="admin-link">Admin</a>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

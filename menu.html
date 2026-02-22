@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Menu - Lulu Catering</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">Lulu Catering</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="event-details.html">Event Details</a></li>
+            <li><a href="payment.html">Payment</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="time-selection">
+    <h2>When do you need the catering service?</h2>
+
+    <div class="time-boxes">
+        <div class="time-box" data-time="Morning">Morning</div>
+        <div class="time-box" data-time="Afternoon">Afternoon</div>
+        <div class="time-box" data-time="Evening">Evening</div>
+        <div class="time-box" data-time="Night">Night</div>
+    </div>
+</section>
+
+<div class="menu-section">
+    <h2 class="menu-title">Veg Menu</h2>
+    <div id="veg-menu" class="menu-items"></div>
+</div>
+
+<div class="menu-section">
+    <h2 class="menu-title">Non-Veg Menu</h2>
+    <div id="nonveg-menu" class="menu-items"></div>
+</div>
+
+<!-- UPDATED TOTAL SECTION -->
+<div class="total-section">
+
+    <h3>Per Person Total: ₹<span id="total">0</span></h3>
+
+    <!-- Selected Button -->
+    <button class="btn" onclick="showGuestSection()">Selected</button>
+
+    <!-- Guest Section -->
+    <div id="guestSection" style="display:none; margin-top:20px;">
+
+        <div class="guest-box">
+            <h3>Enter Approximate Number of Guests</h3>
+            <input type="number" id="guestCount" placeholder="Number of Guests">
+        </div>
+
+        <h3 style="margin-top:15px;">
+            Final Total: ₹<span id="finalTotal">0</span>
+        </h3>
+
+        <p>Catering service charges will be added separately.</p>
+        <p><b>All prices mentioned here are approximate.</b></p>
+
+        <button class="btn" onclick="confirmBooking()">Confirm</button>
+
+    </div>
+
+</div>
+
+<footer class="footer-container">
+    <p>© 2026 Lulu Catering. All Rights Reserved.</p>
+    <a href="admin.html" class="admin-link">Admin</a>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
